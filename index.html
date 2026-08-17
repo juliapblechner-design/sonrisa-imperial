@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonrisa Imperial</title>
+<meta name="description" content="Sonrisa Imperial — Clínica dental. Agenda tu cita en minutos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦷</text></svg>">
+<style>
+  :root{
+    --ink:#1B2A41;
+    --ink-soft:#4A5568;
+    --cream:#FAF8F4;
+    --cream-alt:#F3EFE7;
+    --gold:#B8945F;
+    --gold-dark:#8F6F45;
+    --surface:#FFFFFF;
+    --border:#E7E1D5;
+    --header-bg:rgba(250,248,244,0.92);
+    --radius:2px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1ECE1;
+      --ink-soft:#A9B2BE;
+      --cream:#131A22;
+      --cream-alt:#182029;
+      --gold:#D9BA84;
+      --gold-dark:#D9BA84;
+      --surface:#1B2530;
+      --border:#2B3542;
+      --header-bg:rgba(19,26,34,0.9);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1ECE1;
+    --ink-soft:#A9B2BE;
+    --cream:#131A22;
+    --cream-alt:#182029;
+    --gold:#D9BA84;
+    --gold-dark:#D9BA84;
+    --surface:#1B2530;
+    --border:#2B3542;
+    --header-bg:rgba(19,26,34,0.9);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+  body{
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+    text-wrap:balance;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* Header */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--header-bg);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;
+    font-size:1.5rem;
+    font-weight:700;
+    letter-spacing:0.03em;
+    color:var(--ink);
+  }
+  .logo span{color:var(--gold-dark);}
+  .btn{
+    display:inline-block;
+    padding:12px 28px;
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all 0.25s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--surface);
+  }
+  .btn-primary:hover{
+    background:var(--gold-dark);
+  }
+  .nav .btn{padding:10px 22px;font-size:0.78rem;}
+
+  /* Hero */
+  .hero{
+    padding:100px 24px 90px;
+    text-align:center;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .hero .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    font-weight:600;
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:3.2rem;
+    line-height:1.15;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  .hero p{
+    font-size:1.1rem;
+    color:var(--ink-soft);
+    max-width:520px;
+    margin:0 auto 38px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--ink);
+  }
+  .btn-secondary:hover{
+    background:var(--ink);
+    color:var(--surface);
+  }
+  .btn-lg{padding:15px 34px;font-size:0.88rem;}
+
+  /* Trust strip */
+  .trust{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background:var(--surface);
+  }
+  .trust-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .trust-item{
+    padding:36px 24px;
+    text-align:center;
+    border-right:1px solid var(--border);
+  }
+  .trust-item:last-child{border-right:none;}
+  .trust-item .num{
+    font-family:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;
+    font-size:1.6rem;
+    color:var(--gold-dark);
+    margin-bottom:6px;
+  }
+  .trust-item p{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+
+  /* Booking section */
+  .booking{
+    padding:100px 24px;
+  }
+  .booking-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .booking-copy .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    font-weight:600;
+    margin-bottom:16px;
+  }
+  .booking-copy h2{
+    font-size:2.4rem;
+    margin-bottom:18px;
+  }
+  .booking-copy p{
+    color:var(--ink-soft);
+    margin-bottom:28px;
+    max-width:420px;
+  }
+  .contact-line{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+    font-size:0.95rem;
+  }
+  .contact-line .ico{
+    width:34px;height:34px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.95rem;
+    flex-shrink:0;
+  }
+
+  .form-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:44px;
+    border-radius:var(--radius);
+  }
+  .form-card h3{
+    font-size:1.4rem;
+    margin-bottom:6px;
+  }
+  .form-card .sub{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    margin-bottom:28px;
+  }
+  .field{
+    margin-bottom:20px;
+  }
+  .field label{
+    display:block;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    background:var(--cream);
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:0.95rem;
+    color:var(--ink);
+    border-radius:var(--radius);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:none;
+    border-color:var(--gold-dark);
+    background:var(--surface);
+  }
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .form-card .btn{
+    width:100%;
+    padding:15px;
+    font-size:0.85rem;
+    margin-top:6px;
+  }
+  .form-note{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-top:14px;
+    text-align:center;
+  }
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px 24px;
+    text-align:center;
+  }
+  footer p{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  footer .logo{
+    font-size:1.1rem;
+    display:block;
+    margin-bottom:8px;
+  }
+
+  @media (max-width: 860px){
+    .hero h1{font-size:2.3rem;}
+    .booking-inner{grid-template-columns:1fr;gap:48px;}
+    .trust-grid{grid-template-columns:1fr;}
+    .trust-item{border-right:none;border-bottom:1px solid var(--border);}
+    .trust-item:last-child{border-bottom:none;}
+    .field-row{grid-template-columns:1fr;}
+    .form-card{padding:30px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Sonrisa <span>Imperial</span></div>
+    <a href="#agendar" class="btn btn-primary">Agendar cita</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Clínica Dental</div>
+  <h1>Tu sonrisa merece un cuidado impecable</h1>
+  <p>Atención dental profesional y personalizada. Reserva tu cita en menos de un minuto y da el primer paso hacia la sonrisa que quieres.</p>
+  <div class="hero-actions">
+    <a href="#agendar" class="btn btn-primary btn-lg">Agendar una cita</a>
+    <a href="#contacto" class="btn btn-secondary btn-lg">Ver contacto</a>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-grid">
+    <div class="trust-item">
+      <div class="num">+10 años</div>
+      <p>de experiencia clínica</p>
+    </div>
+    <div class="trust-item">
+      <div class="num">Atención</div>
+      <p>personalizada y cercana</p>
+    </div>
+    <div class="trust-item">
+      <div class="num">Tecnología</div>
+      <p>moderna y equipo certificado</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="agendar">
+  <div class="booking-inner">
+    <div class="booking-copy">
+      <div class="eyebrow">Reserva tu cita</div>
+      <h2>Agenda en un solo paso</h2>
+      <p>Completa el formulario y te confirmaremos tu horario por WhatsApp. Sin llamadas, sin esperas.</p>
+
+      <div id="contacto">
+        <div class="contact-line">
+          <span class="ico">📍</span>
+          <span>Av. Principal 123, Ciudad</span>
+        </div>
+        <div class="contact-line">
+          <span class="ico">📞</span>
+          <span>+52 123 456 7890</span>
+        </div>
+        <div class="contact-line">
+          <span class="ico">🕐</span>
+          <span>Lun – Vie · 9:00 – 19:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Solicita tu cita</h3>
+      <p class="sub">Te responderemos en breve para confirmar el horario.</p>
+      <form id="bookingForm">
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required placeholder="Tu nombre">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" required placeholder="Tu número">
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha preferida</label>
+            <input type="date" id="fecha" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="motivo">Motivo de la consulta</label>
+          <textarea id="motivo" rows="3" placeholder="Ej. limpieza, revisión, ortodoncia..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Confirmar solicitud</button>
+      </form>
+      <p class="form-note">Al enviar, se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">Sonrisa Imperial</span>
+  <p>&copy; <span id="year"></span> Sonrisa Imperial — Clínica Dental. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reemplaza este número por el de WhatsApp real de la clínica (código de país + número, sin espacios ni símbolos)
+  const WHATSAPP_NUMBER = "521234567890";
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const fecha = document.getElementById('fecha').value;
+    const motivo = document.getElementById('motivo').value.trim();
+
+    const mensaje =
+      `Hola, quisiera agendar una cita en Sonrisa Imperial.%0A` +
+      `Nombre: ${encodeURIComponent(nombre)}%0A` +
+      `Teléfono: ${encodeURIComponent(telefono)}%0A` +
+      `Fecha preferida: ${encodeURIComponent(fecha)}%0A` +
+      (motivo ? `Motivo: ${encodeURIComponent(motivo)}` : '');
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
